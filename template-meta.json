@@ -1,0 +1,7 @@
+{
+  "name": "HeyForm",
+  "short_name": "HeyForm Server",
+  "description": "Form builder for surveys, quizzes and contact forms, with an owner account",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/heyform-server/main/icon.svg"
+}

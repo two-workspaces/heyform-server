@@ -1,0 +1,229 @@
+{
+  "buckets": {},
+  "services": {
+    "2b265839-254e-480f-b4b5-1aeaba60c95c": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/heyform-server/main/icon.svg",
+      "name": "HeyForm",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/heyform-server",
+        "rootDirectory": null
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/health/ready",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/app/packages/server/static/upload"
+      },
+      "volumeMounts": {
+        "000419a1-fb23-4e08-a00c-968f89e9a221": {
+          "mountPath": "/app/packages/server/static/upload"
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "variables": {
+        "ADMIN_EMAIL": {
+          "defaultValue": "admin@example.com",
+          "description": "Email of the owner, created on the first boot. Change it to yours before deploying: you sign in with it.",
+          "isOptional": false
+        },
+        "ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(20, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}Aa1",
+          "description": "Password of the owner. Generated; read it here to sign in. Used on the first boot only.",
+          "isOptional": false
+        },
+        "ADMIN_NAME": {
+          "defaultValue": "Admin",
+          "description": "Name shown for the owner, set on the first boot.",
+          "isOptional": true
+        },
+        "APP_HOMEPAGE_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Address of your HeyForm, used in form links. Set it to your custom domain when you add one.",
+          "isOptional": false
+        },
+        "APP_DISABLE_REGISTRATION": {
+          "defaultValue": "true",
+          "description": "Keeps sign-up closed for strangers. People you invite to a team can still join.",
+          "isOptional": false
+        },
+        "SESSION_KEY": {
+          "defaultValue": "${{secret(40, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs the sign-in sessions. Generated; a new value signs everyone out.",
+          "isOptional": false
+        },
+        "FORM_ENCRYPTION_KEY": {
+          "defaultValue": "${{secret(40, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Protects the tokens HeyForm gives visitors who open a form. Generated; keep it.",
+          "isOptional": false
+        },
+        "INTEGRATION_ENCRYPTION_KEY": {
+          "defaultValue": "${{secret(40, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Encrypts the credentials of connected services. Generated; keep it, because they can't be read with another one.",
+          "isOptional": false
+        },
+        "MONGO_URI": {
+          "defaultValue": "mongodb://${{MongoDB.MONGO_INITDB_ROOT_USERNAME}}:${{MongoDB.MONGO_INITDB_ROOT_PASSWORD}}@${{MongoDB.RAILWAY_PRIVATE_DOMAIN}}:27017/heyform?authSource=admin",
+          "description": "Database on the private network; leave as is.",
+          "isOptional": false
+        },
+        "REDIS_HOST": {
+          "defaultValue": "${{Redis.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Redis on the private network; leave as is.",
+          "isOptional": false
+        },
+        "REDIS_PORT": {
+          "defaultValue": "6379",
+          "description": "Redis port; leave as is.",
+          "isOptional": false
+        },
+        "REDIS_PASSWORD": {
+          "defaultValue": "${{Redis.REDIS_PASSWORD}}",
+          "description": "Password of the Redis service; leave as is.",
+          "isOptional": false
+        },
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "Port HeyForm listens on; the Railway domain points here. Leave it at 8080.",
+          "isOptional": false
+        },
+        "SMTP_HOST": {
+          "defaultValue": "",
+          "description": "Optional: SMTP server for invitations, password resets and notifications. Railway allows outbound SMTP on the Pro plan and up.",
+          "isOptional": true
+        },
+        "SMTP_PORT": {
+          "defaultValue": "587",
+          "description": "SMTP port.",
+          "isOptional": true
+        },
+        "SMTP_SECURE": {
+          "defaultValue": "false",
+          "description": "Set to true for port 465.",
+          "isOptional": true
+        },
+        "SMTP_USER": {
+          "defaultValue": "",
+          "description": "Optional: SMTP user name.",
+          "isOptional": true
+        },
+        "SMTP_PASSWORD": {
+          "defaultValue": "",
+          "description": "Optional: SMTP password.",
+          "isOptional": true
+        },
+        "SMTP_FROM": {
+          "defaultValue": "",
+          "description": "Optional: sender, like HeyForm <forms@example.com>.",
+          "isOptional": true
+        },
+        "OPENAI_API_KEY": {
+          "defaultValue": "",
+          "description": "Optional: OpenAI key for creating forms and themes with AI.",
+          "isOptional": true
+        },
+        "OPENAI_GPT_MODEL": {
+          "defaultValue": "",
+          "description": "Optional: OpenAI model to use with the key.",
+          "isOptional": true
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "600",
+          "description": "Time for the first boot to wait for MongoDB and Redis.",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "20",
+          "description": "Time for open requests to finish before a redeploy stops HeyForm.",
+          "isOptional": false
+        }
+      }
+    },
+    "6ff2d4bf-e595-4310-bec1-917a9cde9a0c": {
+      "icon": "https://devicons.railway.app/i/mongodb.svg",
+      "name": "MongoDB",
+      "build": {},
+      "deploy": {
+        "startCommand": "/bin/bash -c 'd=/data/db; if [ -e $d/.initializing ] && [ ! -e $d/.init-done ]; then echo \"clearing a first start that was cut short\"; rm -rf $d/data; fi; if [ ! -e $d/data/WiredTiger ]; then touch $d/.initializing; mkdir -p $d/data; echo \"\\\"\\${mongo[@]}\\\" admin --eval \\\"db.adminCommand({fsync:1}).ok||quit(1)\\\" && touch $d/.init-done\" >/docker-entrypoint-initdb.d/zz-done.sh; fi; m=$(cat /sys/fs/cgroup/memory.max 2>/dev/null); case \"$m\" in \"\"|max) m=8000000000;; esac; c=$((m / 1048576 / 4)); [ $c -gt 256 ] && c=256; [ $c -lt 96 ] && c=96; exec docker-entrypoint.sh mongod --dbpath $d/data --bind_ip_all --ipv6 --wiredTigerEngineConfigString cache_size=${c}M'",
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "mongo:8.0.40"
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "variables": {
+        "MONGO_INITDB_ROOT_USERNAME": {
+          "defaultValue": "errbit",
+          "description": "MongoDB root user, created on the first boot.",
+          "isOptional": false
+        },
+        "MONGO_INITDB_ROOT_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "MongoDB root password, set on the first boot. Changing it here later doesn't change it in MongoDB.",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Time for MongoDB to shut down cleanly on redeploy.",
+          "isOptional": false
+        }
+      },
+      "volumeMounts": {
+        "a751bb9b-9f6a-4b72-bb64-6d571bb9eded": {
+          "mountPath": "/data/db"
+        }
+      }
+    },
+    "99c13ca0-8a28-467b-8c32-317f34714276": {
+      "icon": "https://devicons.railway.com/i/redis.svg",
+      "name": "Redis",
+      "build": {},
+      "deploy": {
+        "startCommand": "/bin/sh -c 'rm -rf /data/lost+found; exec docker-entrypoint.sh redis-server --requirepass \"$REDIS_PASSWORD\" --dir /data --appendonly yes --save \"\" --maxmemory-policy noeviction'",
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/data"
+      },
+      "source": {
+        "image": "redis:8.12.2-alpine"
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "4737c656-9c5a-4e6d-aa6b-ea428b1945ef": {
+          "mountPath": "/data"
+        }
+      },
+      "variables": {
+        "REDIS_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Password, generated at deploy.",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "30",
+          "description": "Lets Redis write its data before a redeploy stops it.",
+          "isOptional": false
+        }
+      }
+    }
+  }
+}
