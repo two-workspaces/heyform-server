@@ -39,7 +39,7 @@
 
 **Custom domain.** Add it to the HeyForm service in Railway, set `APP_HOMEPAGE_URL` to `https://your-domain`, and redeploy.
 
-**Memory and cost.** In our tests HeyForm used about MEM_APP when idle and the whole stack about MEM_ALL, roughly COST a month at Railway's price of $10 per GB, plus a little CPU and storage. It also fits plans with 0.5 GB per service.
+**Memory and cost.** In our tests HeyForm used about 270 MB and the three services together 0.6 to 0.9 GB, roughly $6 to $9 a month at Railway's price of $10 per GB, plus a little CPU and storage. It also fits plans with 0.5 GB per service.
 
 **Backups.** Forms and answers are in MongoDB, uploaded files on the HeyForm volume. Turn on Railway's volume backups for both, and keep a copy of `INTEGRATION_ENCRYPTION_KEY`: without it a restored database can't unlock the credentials of connected services.
 
